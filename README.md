@@ -1,3 +1,15 @@
+# How To Use
+### 1. Select Profile To Download Files From
+### 2. Select Target Folder To Download From
+### 3. Select File Type To Download
+### 4. Start Download
+
+### Keys
+#### Enter - Skip File
+#### P - Pause / Resume
+
+# Problem & Solution
+
 **The core problem is backing up files from a secondary profile on a Meta Quest 3 when `adb pull` is blocked from accessing its storage, which is solved by querying that user's MediaStore database and streaming each file over ADB—no profile switching or unlocking required.**
 
 ---
