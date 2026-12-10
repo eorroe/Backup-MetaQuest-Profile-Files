@@ -1,3 +1,9 @@
+# Prerequisite
+
+### 1. Developer Mode Needs To Be Pre Enabled
+### 2. Profile User Needs To Be Unlocked
+
+
 # How To Use
 ### 1. Select Profile To Download Files From
 ### 2. Select Target Folder To Download From
@@ -17,7 +23,7 @@
 ### 1. The Problem: Why Backing Up Secondary Profiles Fails
 * **No Direct Filesystem Access:** On a non-rooted Meta Quest 3, the `adb` service runs exclusively under the primary device owner's permissions (User `0`).
 * **Storage Isolation:** Android sandboxes secondary profiles into separate storage directories (e.g., `/storage/emulated/10`). Any attempt to run `adb pull`, `ls`, or `cp` against a secondary profile's directory fails with `Permission denied` or `No such file or directory`.
-* **Scripting & Database Hurdles:** While Android's `content` tool *can* query and stream files directly from a secondary user's MediaStore database over ADB (without needing to unlock or switch into that profile), backing up an entire folder cleanly requires handling three technical quirks:
+* **Scripting & Database Hurdles:** While Android's `content` tool *can* query and stream files directly from a secondary user's MediaStore database over ADB, backing up an entire folder cleanly requires handling three technical quirks:
   1. **Windows Quote & Encoding Bugs:** PowerShell strips inner quotes from `adb` arguments (breaking `--where` filters) and corrupts binary files if redirected directly with `>` instead of `cmd /c` + `adb exec-out`.
   2. **Unpredictable Output Order:** `content query` returns columns (`_id`, `_data`, `format`) in arbitrary order and often uses `/storage/emulated/0/` internally even for secondary users.
   3. **Mixed Folders & Files:** The MediaStore `file` table lists directories (`format=12289`) alongside actual files, which creates empty 0-byte files that block real folders unless handled separately.
